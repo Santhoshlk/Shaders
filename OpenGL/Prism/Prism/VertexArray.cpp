@@ -2,7 +2,7 @@
 
 #include "VertexBuffers.h"
 #include "BufferLayout.h"
-#include <iostream>
+
 
 
 VertexArray::VertexArray()

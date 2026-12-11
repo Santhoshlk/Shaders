@@ -28,6 +28,9 @@
     <Filter Include="Resource Files\Test Classes">
       <UniqueIdentifier>{22ec1726-3024-4c7f-9813-6770751bae23}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\Shaders">
+      <UniqueIdentifier>{94bdb3b5-7717-489b-869d-6f2ac9794f64}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="VertexBuffers.cpp">
@@ -104,20 +107,20 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="FirstShader.txt">
-      <Filter>Source Files</Filter>
+    <Text Include="FirstShader.glsl">
+      <Filter>Source Files\Shaders</Filter>
     </Text>
-    <Text Include="BatchRendering.txt">
-      <Filter>Source Files</Filter>
+    <Text Include="LightShader.glsl">
+      <Filter>Source Files\Shaders</Filter>
     </Text>
     <Text Include="PyramidShader.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Shaders</Filter>
     </Text>
     <Text Include="test.txt">
-      <Filter>Source Files</Filter>
+      <Filter>Source Files\Shaders</Filter>
     </Text>
-    <Text Include="PyramidTexture.txt">
-      <Filter>Source Files</Filter>
+    <Text Include="BatchRendering.txt">
+      <Filter>Source Files\Shaders</Filter>
     </Text>
   </ItemGroup>
   <ItemGroup>
@@ -166,5 +169,10 @@
     <ClInclude Include="LightBase.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Revision.glsl">
+      <Filter>Source Files\Shaders</Filter>
+    </None>
   </ItemGroup>
 </Project>

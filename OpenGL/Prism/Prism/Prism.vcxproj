@@ -171,9 +171,9 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="BatchRendering.txt" />
-    <Text Include="FirstShader.txt" />
+    <Text Include="FirstShader.glsl" />
     <Text Include="PyramidShader.txt" />
-    <Text Include="PyramidTexture.txt" />
+    <Text Include="LightShader.glsl" />
     <Text Include="test.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -192,6 +192,9 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="VertexArray.h" />
     <ClInclude Include="VertexBuffers.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Revision.glsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

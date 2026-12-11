@@ -2,9 +2,8 @@
 #include <string>
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
-#include <cassert>
 #include <array>
-#include <cmath>
+#include <numbers>
 
 
 #include "Texture.h"
@@ -30,7 +29,7 @@
 
 const unsigned int width = 1500, height = 750;
 
-const float degtoradians = 0.01745f;
+const float degtoradians = std::numbers::pi_v<float>/180.f;
 
 GLFWwindow* mainwindow = nullptr;
 
@@ -137,7 +136,7 @@ int main(void)
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 
     // now create the window
-    mainwindow = glfwCreateWindow(width, height, "Main Window", NULL, NULL);
+    mainwindow = glfwCreateWindow(width,height,"Main Window",NULL,NULL);
 
     if (!mainwindow)
     {
@@ -209,8 +208,8 @@ int main(void)
 
 
         // shader program
-
-        std::unique_ptr<ShaderProgram> shader = std::make_unique<ShaderProgram>("PyramidTexture.txt");
+        
+        std::unique_ptr<ShaderProgram> shader = std::make_unique<ShaderProgram>("LightShader.glsl");
 
         Shaders.push_back(std::move(shader));
 
@@ -256,7 +255,7 @@ int main(void)
             glfwPollEvents();
             
             renderer.Clear();
-          
+            renderer.BlendAlpha();
          
             camera.HandleCursor();
             camera.HandleKeys(deltatime);

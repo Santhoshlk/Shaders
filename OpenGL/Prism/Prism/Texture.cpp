@@ -60,6 +60,7 @@ void Texture::UnBind() const
 
 Texture::~Texture()
 {
+    glDeleteTextures(1, &m_TextureId);
     m_Buffer = nullptr;
     m_TextureId = 0;
     m_Height = -1;
