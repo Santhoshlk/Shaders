@@ -135,8 +135,6 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\shared\\winpackagefamily.h",
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\um\\gl\\gl.h",
             "d:\\externallibraries\\glfw\\include\\glfw\\glfw3.h",
-            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\cassert",
-            "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\assert.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\array",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\numbers",
             "d:\\rendering\\opengl\\prism\\prism\\texture.h",
@@ -320,7 +318,8 @@
             "d:\\externallibraries\\glmlibrary\\glm\\ext\\matrix_transform.hpp",
             "d:\\externallibraries\\glmlibrary\\glm\\ext\\matrix_transform.inl",
             "d:\\externallibraries\\glmlibrary\\glm\\gtc\\matrix_transform.inl",
-            "d:\\rendering\\opengl\\prism\\prism\\lightbase.h"
+            "d:\\rendering\\opengl\\prism\\prism\\lightbase.h",
+            "d:\\rendering\\opengl\\prism\\prism\\material.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

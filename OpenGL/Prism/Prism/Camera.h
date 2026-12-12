@@ -49,6 +49,8 @@ public:
 
     void Update();
 
+    glm::vec3 GetViewPosition() const;
+
     glm::mat4 GetViewMatrix();
 
     void HandleCursor();

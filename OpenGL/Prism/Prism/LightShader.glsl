@@ -10,6 +10,7 @@ uniform mat4 u_proj,u_view,u_model;
 
 out vec2 v_uv;
 out vec3 v_normal;
+out vec3 FragPosition;
 
 void main()
 {
@@ -17,6 +18,8 @@ void main()
   v_uv = uv;
 
   v_normal = mat3(transpose(inverse(u_model))) * normal;
+
+  FragPosition = (u_model*vec4(pos,1.f)).xyz;
 }
 
 
@@ -26,6 +29,7 @@ void main()
 
 in vec2 v_uv;
 in vec3 v_normal;
+in vec3 FragPosition;
 uniform sampler2D u_slot;
 
 struct DirectionalLight
@@ -36,7 +40,17 @@ struct DirectionalLight
    float diffuseStrength;
 };
 
+struct Material
+{
+   float SpecularIntensity;
+   float Shiny;
+};
+
 uniform DirectionalLight directionalLight;
+
+uniform Material material;
+
+uniform vec3 u_viewpos;
 
 out vec4 Color;
 
@@ -48,5 +62,24 @@ void main()
 
    vec4 diffuseColor = directionalLight.color * directionalLight.diffuseStrength * diffusefactor;
 
-   Color = texture(u_slot,v_uv*2.f) * (ambientColor + diffuseColor);
+
+   vec4 SpecularColor = vec4(0.f);
+
+   if(diffusefactor > 0.f)
+   {
+     // view directional vector
+	 vec3 viewdir = normalize(u_viewpos - FragPosition);
+     
+	 vec3 Reflectdir = reflect(directionalLight.Direction,normalize(v_normal));
+
+	 float SpecularFactor = max(dot(viewdir,Reflectdir),0.f);
+
+	 if(SpecularFactor > 0.f)
+	 {
+	    SpecularFactor = pow(SpecularFactor,material.Shiny);
+
+		SpecularColor = directionalLight.color * material.SpecularIntensity * SpecularFactor;
+	 }
+   }
+   Color = texture(u_slot,v_uv*2.f) * (ambientColor + diffuseColor+ SpecularColor);
 }

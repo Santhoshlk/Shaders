@@ -12,6 +12,7 @@
 #include "Renderer.h"
 #include "Camera.h"
 #include "LightBase.h"
+#include "Material.h"
 
 
 //**External Linked Libs Start**//
@@ -242,8 +243,14 @@ int main(void)
      glm::vec3 Direction(1.f, 0.f, 0.f);
 
 
+        //Lighting Used
      LightBase light_Directional(Direction,1.f,Color,1.f);
      light_Directional.UseLight(*Shaders[0]);
+
+
+        //Material Used
+     Material BrickMaterial(4.f,32.f);
+     BrickMaterial.UseMaterial(*Shaders[0]);
 
 
         Renderer renderer;
@@ -267,6 +274,7 @@ int main(void)
             Shaders[0]->SetUniformMat4("u_proj",proj);
             Shaders[0]->SetUniformMat4("u_view", view);
             Shaders[0]->SetUniformMat4("u_model",model);
+            Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
 
             renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);
             lasttime = now;
