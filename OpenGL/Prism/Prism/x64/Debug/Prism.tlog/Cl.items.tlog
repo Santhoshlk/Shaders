@@ -1,5 +1,6 @@
 D:\Rendering\OpenGL\Prism\Prism\BufferLayout.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\BufferLayout.obj
 D:\Rendering\OpenGL\Prism\Prism\Camera.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\Camera.obj
+D:\Rendering\OpenGL\Prism\Prism\DirectionalLight.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\DirectionalLight.obj
 D:\Rendering\OpenGL\Prism\Prism\IndexBuffer.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\IndexBuffer.obj
 D:\Rendering\OpenGL\Prism\Prism\LightBase.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\LightBase.obj
 D:\Rendering\OpenGL\Prism\Prism\Main.cpp;D:\Rendering\OpenGL\Prism\Prism\x64\Debug\Main.obj

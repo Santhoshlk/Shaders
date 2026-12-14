@@ -144,6 +144,7 @@
   <ItemGroup>
     <ClCompile Include="BufferLayout.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="DirectionalLight.cpp" />
     <ClCompile Include="IndexBuffer.cpp" />
     <ClCompile Include="LightBase.cpp" />
     <ClCompile Include="Main.cpp" />
@@ -180,6 +181,7 @@
   <ItemGroup>
     <ClInclude Include="BufferLayout.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="DirectionalLight.h" />
     <ClInclude Include="IndexBuffer.h" />
     <ClInclude Include="LightBase.h" />
     <ClInclude Include="Material.h" />

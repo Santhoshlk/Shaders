@@ -11,7 +11,7 @@
 #include "ShaderProgram.h"
 #include "Renderer.h"
 #include "Camera.h"
-#include "LightBase.h"
+#include "DirectionalLight.h"
 #include "Material.h"
 
 
@@ -244,14 +244,13 @@ int main(void)
 
 
         //Lighting Used
-     LightBase light_Directional(Direction,1.f,Color,1.f);
-     light_Directional.UseLight(*Shaders[0]);
-
+     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,0.f,0.f,1.f),0.2f,0.6f);
+     directional_light.UseLight(*Shaders[0]);
 
         //Material Used
      Material BrickMaterial(4.f,32.f);
      BrickMaterial.UseMaterial(*Shaders[0]);
-
+    
 
         Renderer renderer;
 
