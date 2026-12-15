@@ -27,6 +27,16 @@
 
 //**External Linked Libs End**//
 
+///Define Max Number of Directional Lights Below 
+constexpr unsigned int MAX_DIRECTIONAL_LIGHTS = 5;
+///Define Max Number of Point Lights Below 
+constexpr unsigned int MAX_POINT_LIGHTS = 5;
+///Define Max Number of SpotLights Below 
+constexpr unsigned int MAX_SPOT_LIGHTS = 5;
+///
+
+
+
 
 const unsigned int width = 1500, height = 750;
 

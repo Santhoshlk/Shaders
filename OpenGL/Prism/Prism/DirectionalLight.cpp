@@ -20,15 +20,32 @@ DirectionalLight::DirectionalLight(const glm::vec3& LightDirection, const glm::v
     diffuseStrength = diffuseIntensity;
 }
 
-void DirectionalLight::UseLight(ShaderProgram& LightShader)
+void DirectionalLight::UseLight(ShaderProgram& LightShader,int i)
 {
 
     LightShader.Bind();
 
-    LightShader.SetUniform4f("directionalLight.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
-    LightShader.SetUnifom1f("directionalLight.ambientStrength", ambientStrength);
-    LightShader.SetUniform3f("directionalLight.Direction", LightDirection.x, LightDirection.y, LightDirection.z);
-    LightShader.SetUnifom1f("directionalLight.diffuseStrength", diffuseStrength);
+    if (i == -1)
+    {
+        LightShader.SetUniform4f("directionalLight.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUnifom1f("directionalLight.ambientStrength", ambientStrength);
+        LightShader.SetUniform3f("directionalLight.Direction", LightDirection.x, LightDirection.y, LightDirection.z);
+        LightShader.SetUnifom1f("directionalLight.diffuseStrength", diffuseStrength);
+    }
+    else
+    {
+        LightShader.SetUniform4f("directionalLight["+std::to_string(i)+"].color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUnifom1f("directionalLight[" + std::to_string(i) + "].ambientStrength", ambientStrength);
+        LightShader.SetUniform3f("directionalLight[" + std::to_string(i) + "].Direction", LightDirection.x, LightDirection.y, LightDirection.z);
+        LightShader.SetUnifom1f("directionalLight[" + std::to_string(i) + "].diffuseStrength", diffuseStrength);
+    }
+
+  
+}
+
+glm::vec3 DirectionalLight::GetLightDirection() const
+{
+    return LightDirection;
 }
 
 DirectionalLight::~DirectionalLight()

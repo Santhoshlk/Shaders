@@ -22,8 +22,12 @@ public:
 
     LightBase(float diffuseIntensity,const glm::vec4& LightColor, float ambientIntensity);
     // for a shader u pass them
-  virtual  void UseLight( ShaderProgram& LightShader);
+  virtual  void UseLight( ShaderProgram& LightShader,int i = -1) = 0;
 
+
+  glm::vec4 GetLightColor() const;
+  float GetambientStrength() const;
+  float GetdiffuseStrength() const;
 
     virtual ~LightBase();
 

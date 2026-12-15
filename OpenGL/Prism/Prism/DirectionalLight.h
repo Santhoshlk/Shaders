@@ -11,12 +11,12 @@ public:
 
     DirectionalLight(const glm::vec3& LightDirection, const glm::vec4& light_color, float ambientIntensity, float diffuseIntensity);
 
+    void UseLight(ShaderProgram& LightShader,int i = -1) override;
+
+    glm::vec3 GetLightDirection() const;
 
 
-    void UseLight(ShaderProgram& LightShader) override;
-
-
-    ~DirectionalLight();
+    ~DirectionalLight() override;
 
 
 

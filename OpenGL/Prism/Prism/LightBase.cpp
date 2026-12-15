@@ -18,8 +18,19 @@ LightBase::LightBase( float diffuseIntensity, const glm::vec4& LightColor, float
     ambientStrength = ambientIntensity;
 }
 
-void LightBase::UseLight( ShaderProgram& LightShader)
+glm::vec4 LightBase::GetLightColor() const
 {
+    return LightColor;
+}
+
+float LightBase::GetambientStrength() const
+{
+    return ambientStrength;
+}
+
+float LightBase::GetdiffuseStrength() const
+{
+    return diffuseStrength;
 }
 
 LightBase::~LightBase()
