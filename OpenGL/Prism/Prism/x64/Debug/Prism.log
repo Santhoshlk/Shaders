@@ -1,8 +1,6 @@
-﻿  DirectionalLight.cpp
-  LightBase.cpp
-  Main.cpp
-D:\Rendering\OpenGL\Prism\Prism\Main.cpp(259,30): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-  PointLight.cpp
-  Generating Code...
+﻿  Main.cpp
+D:\Rendering\OpenGL\Prism\Prism\Main.cpp(245,61): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+D:\Rendering\OpenGL\Prism\Prism\Main.cpp(246,68): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
+D:\Rendering\OpenGL\Prism\Prism\Main.cpp(310,30): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
 LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
   Prism.vcxproj -> D:\Rendering\OpenGL\Prism\x64\Debug\Prism.exe

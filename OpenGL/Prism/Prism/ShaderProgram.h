@@ -5,6 +5,11 @@
 #include <unordered_map>
 #include <glm/glm.hpp>
 
+class DirectionalLight;
+class PointLight; 
+
+
+
 // create a struct for storing the string of vertex and fragment shaders
 struct Shaders
 {
@@ -36,10 +41,11 @@ private:
 
     unsigned int  CreateShaderProgram(const std::string& VertexShader, const std::string& FragmentShader);
 public:
-    
+#pragma region Uniforms
+
     void SetUniform4f(const std::string& uniform,float f1,float f2,float f3,float f4) ;
 
-    void SetUnifom1f(const std::string& uniform, float f1);
+    void SetUniform1f(const std::string& uniform, float f1);
 
     void SetUniform1i(const std::string& uniform, int i);
 
@@ -50,14 +56,24 @@ public:
     int Uniformlocation(const std::string& uniform);
 
     ShaderProgram(const std::string& filetoParse);
-  
+
+#pragma endregion
+
+
+#pragma region ShaderUse
     void Bind() const;
     void UnBind() const;
 
    inline const unsigned int& getProgramId() const;
 
     ~ShaderProgram();
+#pragma endregion
 
+#pragma region Multiple Lights
+    void UseDirectionalLights(DirectionalLight directionalLight[], unsigned int n);
 
+    void UsePointLights(PointLight pointlight[], unsigned int n);
+
+#pragma endregion
 };
 

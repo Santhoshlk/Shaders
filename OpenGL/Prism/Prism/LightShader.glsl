@@ -27,17 +27,36 @@ void main()
 
 #version 460 core
 
+// Constant Values ~Begin
+   const  int MAX_POINT_LIGHTS = 5;
+
+// Constant Values ~End
+
 in vec2 v_uv;
 in vec3 v_normal;
 in vec3 FragPosition;
 uniform sampler2D u_slot;
 
+struct Light
+{
+    vec4 color;
+   float ambientStrength;
+   float diffuseStrength;
+};
+
+
 struct DirectionalLight
 {
-   vec4 color;
-   float ambientStrength;
-   vec3 Direction;
-   float diffuseStrength;
+   Light Base;
+   vec3 Direction;   
+};
+
+struct PointLight
+{
+   Light Base;
+   vec3 Position;
+   float a,b,c;
+
 };
 
 struct Material
@@ -45,8 +64,10 @@ struct Material
    float SpecularIntensity;
    float Shiny;
 };
+uniform int pointLightCount;
 
 uniform DirectionalLight directionalLight;
+uniform PointLight pointLight[MAX_POINT_LIGHTS];
 
 uniform Material material;
 
@@ -54,13 +75,14 @@ uniform vec3 u_viewpos;
 
 out vec4 Color;
 
-void main()
+vec4 ColorbyLight(Light base ,vec3 Direction)
 {
-   vec4 ambientColor = directionalLight.color * directionalLight.ambientStrength;
+   
+   vec4 ambientColor = base.color * base.ambientStrength;
 
-   float diffusefactor = max(dot(normalize(v_normal),normalize(directionalLight.Direction)),0.f);
+   float diffusefactor = max(dot(normalize(v_normal),normalize(-Direction)),0.f);
 
-   vec4 diffuseColor = directionalLight.color * directionalLight.diffuseStrength * diffusefactor;
+   vec4 diffuseColor = base.color * base.diffuseStrength * diffusefactor;
 
 
    vec4 SpecularColor = vec4(0.f);
@@ -70,7 +92,7 @@ void main()
      // view directional vector
 	 vec3 viewdir = normalize(u_viewpos - FragPosition);
      
-	 vec3 Reflectdir = reflect(directionalLight.Direction,normalize(v_normal));
+	 vec3 Reflectdir = reflect(Direction,normalize(v_normal));
 
 	 float SpecularFactor = max(dot(viewdir,Reflectdir),0.f);
 
@@ -78,8 +100,40 @@ void main()
 	 {
 	    SpecularFactor = pow(SpecularFactor,material.Shiny);
 
-		SpecularColor = directionalLight.color * material.SpecularIntensity * SpecularFactor;
+		SpecularColor = base.color * material.SpecularIntensity * SpecularFactor;
 	 }
    }
-   Color = texture(u_slot,v_uv*2.f) * (ambientColor + diffuseColor+ SpecularColor);
+  
+   return ambientColor + diffuseColor + SpecularColor;
+}
+
+float attenuation(float quad,float linear,float constant,float distance)
+{
+   return 1.f/(quad*pow(distance,2.f)+linear*pow(distance,1.f)+constant);
+}
+
+vec4 PointLightsColor()
+{
+   vec4 finalPointLightColor = vec4(0.f);
+
+   for(int i = 0;i < pointLightCount;i++)
+   {
+       //note : Please give inward Direction
+
+	  vec3 lightDirection =  normalize(FragPosition - pointLight[i].Position);
+      float dist = length(FragPosition - pointLight[i].Position);
+      finalPointLightColor = finalPointLightColor + ColorbyLight(pointLight[i].Base,lightDirection)*attenuation(pointLight[i].a,pointLight[i].b,pointLight[i].c,dist);
+   }
+   return finalPointLightColor;
+}
+
+vec4 DirectionalLightColor()
+{
+  return ColorbyLight(directionalLight.Base,directionalLight.Direction);
+}
+
+
+void main()
+{
+   Color = texture(u_slot,2*v_uv) * (PointLightsColor()+DirectionalLightColor());
 }

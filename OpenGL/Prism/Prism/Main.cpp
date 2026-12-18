@@ -13,6 +13,7 @@
 #include "Camera.h"
 #include "DirectionalLight.h"
 #include "Material.h"
+#include "PointLight.h"
 
 
 //**External Linked Libs Start**//
@@ -101,9 +102,9 @@ void PopulateAveragesOfNormals(float vertices[],unsigned int indices[],int Uniqu
         unsigned int v1 = indices[i + 1];
         unsigned int v2 = indices[i + 2];
 
-       normals[v0]+= glm::normalize(glm::cross(v[v1] - v[v0], v[v2] - v[v0]));
-       normals[v1] += glm::normalize(glm::cross(v[v1] - v[v0], v[v2] - v[v0]));
-       normals[v2] += glm::normalize(glm::cross(v[v1] - v[v0], v[v2] - v[v0]));
+       normals[v0]+= glm::normalize(glm::cross(v[v2] - v[v0], v[v1] - v[v0]));
+       normals[v1] += glm::normalize(glm::cross(v[v2] - v[v0], v[v1] - v[v0]));
+       normals[v2] += glm::normalize(glm::cross(v[v2] - v[v0], v[v1] - v[v0]));
     }
 
     // now u need to average out them by the sides
@@ -199,12 +200,27 @@ int main(void)
             0, 2, 3    // Face 4 (bottom): left, front, right
         };
 
+        std::array<float, 32> floorVertices = {
+            //  x       y       z        u     v       nx    ny    nz
+            -10.0f, -1.0f, -10.0f,    0.0f, 0.0f,    0.0f, 1.0f, 0.0f,   // 0: back left
+            -10.0f, -1.0f,  10.0f,    0.0f, 5.0f,    0.0f, 1.0f, 0.0f,   // 1: front left
+             10.0f, -1.0f,  10.0f,    5.0f, 5.0f,    0.0f, 1.0f, 0.0f,   // 2: front right
+             10.0f, -1.0f, -10.0f,    5.0f, 0.0f,    0.0f, 1.0f, 0.0f    // 3: back right
+        };
+
+        std::array<unsigned int, 6> floorIndices = {
+            0, 1, 2,    // Triangle 1: back left, front left, front right
+            2, 3, 0     // Triangle 2: front right, back right, back left
+        };
+
         std::unique_ptr<Mesh> obj1 = std::make_unique<Mesh>();
 
         BufferLayout layout;
         layout.PushBuffers(0, 3, GL_FLOAT, false, 0);
         layout.PushBuffers(1, 2, GL_FLOAT, false, 3 * sizeof(float));
         layout.PushBuffers(2, 3, GL_FLOAT, false, 5 * sizeof(float));
+
+       
 
 
         // now process the avg normals
@@ -217,6 +233,19 @@ int main(void)
 
         meshobjs.push_back(std::move(obj1));
 
+
+        std::unique_ptr<Mesh> obj2 = std::make_unique<Mesh>();
+
+        BufferLayout FloorLayout;
+
+        FloorLayout.PushBuffers(0, 3, GL_FLOAT, false, 0);
+        FloorLayout.PushBuffers(1, 2, GL_FLOAT, false, 3 * sizeof(float));
+        FloorLayout.PushBuffers(2, 3, GL_FLOAT, false, 5 * sizeof(float));
+
+        obj2->AddBuffer(floorVertices.data(), sizeof(float) * floorVertices.size(), FloorLayout);
+        obj2->AddIndices(floorIndices.data(), sizeof(unsigned int) * floorIndices.size());
+
+        meshobjs.emplace_back(std::move(obj2));
 
         // shader program
         
@@ -253,9 +282,21 @@ int main(void)
      glm::vec3 Direction(1.f, 0.f, 0.f);
 
 
-        //Lighting Used
-     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,0.f,0.f,1.f),0.2f,0.6f);
+        ///Lighting Used
+     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,1.f,1.f,1.f), 0.05f, 0.1f);
      directional_light.UseLight(*Shaders[0]);
+     PointLight pointLights[2] =
+     {
+         PointLight(glm::vec3(-2.0f, 0.0f, 1.5f), glm::vec4(1.0f, 0.1f, 0.1f, 1.0f), 0.0f, 1.6f, 0.0075f, 0.045f, 1.0f),
+         PointLight(glm::vec3(2.0f, 0.0f, 1.5f), glm::vec4(0.1f, 1.0f, 0.2f, 1.0f), 0.0f, 1.6f, 0.0075f, 0.045f, 1.0f)
+     };
+
+     Shaders[0]->UsePointLights(pointLights,2);
+     //NOTE :
+        // Make Arrays of max lights if needed and do pass in
+
+       /// Lighting used
+
 
         //Material Used
      Material BrickMaterial(4.f,32.f);
@@ -286,6 +327,7 @@ int main(void)
             Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
 
             renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);
+            renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
 
             

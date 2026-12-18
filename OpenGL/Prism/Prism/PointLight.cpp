@@ -26,6 +26,28 @@ PointLight::PointLight(const glm::vec3& light_position, const glm::vec4& light_c
 void PointLight::UseLight(ShaderProgram& LightShader,int i)
 {
     LightShader.Bind();
+
+    if (i == -1)
+    {
+        LightShader.SetUniform3f("pointLight.Position",Position.x,Position.y,Position.z);
+        LightShader.SetUniform4f("pointLight.Base.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUniform1f("pointLight.Base.ambientStrength", ambientStrength);
+        LightShader.SetUniform1f("pointLight.Base.diffuseStrength", diffuseStrength);
+        LightShader.SetUniform1f("pointLight.a", a);
+        LightShader.SetUniform1f("pointLight.b", b);
+        LightShader.SetUniform1f("pointLight.c", c);
+    }
+    else
+    {
+
+        LightShader.SetUniform3f("pointLight[" + std::to_string(i) + "].Position", Position.x, Position.y, Position.z);
+        LightShader.SetUniform4f("pointLight[" + std::to_string(i) + "].Base.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUniform1f("pointLight[" + std::to_string(i) + "].Base.ambientStrength", ambientStrength);
+        LightShader.SetUniform1f("pointLight[" + std::to_string(i) + "].Base.diffuseStrength", diffuseStrength);
+        LightShader.SetUniform1f("pointLight[" + std::to_string(i) + "].a", a);
+        LightShader.SetUniform1f("pointLight[" + std::to_string(i) + "].b", b);
+        LightShader.SetUniform1f("pointLight[" + std::to_string(i) + "].c", c);
+    }
     
 }
 

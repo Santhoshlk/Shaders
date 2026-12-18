@@ -1,6 +1,6 @@
 #pragma once
 #include "LightBase.h"
-class DirectionalLight :
+class DirectionalLight final :
     public LightBase
 {
 private:

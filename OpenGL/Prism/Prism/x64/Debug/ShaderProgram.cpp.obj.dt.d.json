@@ -298,7 +298,10 @@
             "d:\\externallibraries\\glmlibrary\\glm\\detail\\setup.hpp",
             "d:\\externallibraries\\glmlibrary\\glm\\detail\\type_half.inl",
             "d:\\externallibraries\\glmlibrary\\glm\\integer.hpp",
-            "d:\\externallibraries\\glmlibrary\\glm\\detail\\func_integer.inl"
+            "d:\\externallibraries\\glmlibrary\\glm\\detail\\func_integer.inl",
+            "d:\\rendering\\opengl\\prism\\prism\\directionallight.h",
+            "d:\\rendering\\opengl\\prism\\prism\\lightbase.h",
+            "d:\\rendering\\opengl\\prism\\prism\\pointlight.h"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

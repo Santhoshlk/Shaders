@@ -3,6 +3,12 @@
 #include <fstream>
 #include "ShaderProgram.h"
 
+#include "DirectionalLight.h"
+#include "PointLight.h"
+
+static const unsigned int MAX_POINT_LIGHTS = 5;
+
+#pragma region ShaderClass
 unsigned int ShaderProgram::CompileShader(unsigned int ShaderType, const std::string& Shader)
 {
 
@@ -92,7 +98,16 @@ unsigned int ShaderProgram::CreateShaderProgram(const std::string& VertexShader,
     glDeleteShader(fs);
     return ProgramId;
 }
+ShaderProgram::ShaderProgram(const std::string& filetoParse)
+{
+    Shaders source = ParseFile(filetoParse);
+    m_ProgramId = CreateShaderProgram(source.vs, source.fs);
 
+    Bind();
+}
+#pragma endregion
+    
+#pragma region Uniforms
 void ShaderProgram::SetUniform4f(const std::string& uniform, float f1, float f2, float f3, float f4)
 {
     auto location = Uniformlocation(uniform);
@@ -104,7 +119,7 @@ void ShaderProgram::SetUniform4f(const std::string& uniform, float f1, float f2,
     glUniform4f(location, f1, f2, f3, f4);
 }
 
-void ShaderProgram::SetUnifom1f(const std::string& uniform, float f1)
+void ShaderProgram::SetUniform1f(const std::string& uniform, float f1)
 {
     auto location = Uniformlocation(uniform);
     if (location == -1)
@@ -160,15 +175,9 @@ int ShaderProgram::Uniformlocation(const std::string& uniform)
     }
     return uniformcache[uniform];
 }
+#pragma endregion
 
-ShaderProgram::ShaderProgram(const std::string& filetoParse)
-{
-    Shaders source = ParseFile(filetoParse);
-    m_ProgramId = CreateShaderProgram(source.vs, source.fs);
-
-    Bind();
-}
-
+#pragma region ShaderUse
 
 void ShaderProgram::Bind() const
 {
@@ -189,6 +198,8 @@ ShaderProgram::~ShaderProgram()
 {
     glDeleteProgram(m_ProgramId);
 }
+
+
 
 Shaders ParseFile(const std::string& infile)
 {
@@ -236,3 +247,27 @@ Shaders ParseFile(const std::string& infile)
     // now just return the struct
     return { s[0].str(),s[1].str() };
 }
+#pragma endregion
+
+#pragma region Multiple Lights
+void ShaderProgram::UseDirectionalLights(DirectionalLight directionalLight[], unsigned int n)
+{
+    for (unsigned int i = 0; i < n; i++)
+    {
+        directionalLight[i].UseLight(*this, static_cast<int>(i));
+    }
+    SetUniform1i("directionalLightCount", static_cast<int>(n));
+
+}
+
+void ShaderProgram::
+UsePointLights(PointLight pointlight[], unsigned int n)
+{
+    if (n > MAX_POINT_LIGHTS) n = MAX_POINT_LIGHTS;
+    for (unsigned int i =0;i<n;i++)
+    {
+        pointlight[i].UseLight(*this,static_cast<int>(i));
+    }
+    SetUniform1i("pointLightCount",static_cast<int>(n));
+}
+#pragma endregion

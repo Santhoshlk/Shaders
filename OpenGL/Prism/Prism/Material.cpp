@@ -24,7 +24,7 @@ void Material::UseMaterial(ShaderProgram& Shader)
 {
     Shader.Bind();
 
-    Shader.SetUnifom1f("material.SpecularIntensity",m_SpecularIntensity);
-    Shader.SetUnifom1f("material.Shiny",m_Shiny);
+    Shader.SetUniform1f("material.SpecularIntensity",m_SpecularIntensity);
+    Shader.SetUniform1f("material.Shiny",m_Shiny);
 
 }

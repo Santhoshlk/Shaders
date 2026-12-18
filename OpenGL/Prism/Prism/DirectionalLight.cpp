@@ -27,17 +27,17 @@ void DirectionalLight::UseLight(ShaderProgram& LightShader,int i)
 
     if (i == -1)
     {
-        LightShader.SetUniform4f("directionalLight.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
-        LightShader.SetUnifom1f("directionalLight.ambientStrength", ambientStrength);
+        LightShader.SetUniform4f("directionalLight.Base.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUniform1f("directionalLight.Base.ambientStrength", ambientStrength);
         LightShader.SetUniform3f("directionalLight.Direction", LightDirection.x, LightDirection.y, LightDirection.z);
-        LightShader.SetUnifom1f("directionalLight.diffuseStrength", diffuseStrength);
+        LightShader.SetUniform1f("directionalLight.Base.diffuseStrength", diffuseStrength);
     }
     else
     {
-        LightShader.SetUniform4f("directionalLight["+std::to_string(i)+"].color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
-        LightShader.SetUnifom1f("directionalLight[" + std::to_string(i) + "].ambientStrength", ambientStrength);
+        LightShader.SetUniform4f("directionalLight["+std::to_string(i)+"].Base.color", LightColor.x, LightColor.y, LightColor.z, LightColor.w);
+        LightShader.SetUniform1f("directionalLight[" + std::to_string(i) + "].Base.ambientStrength", ambientStrength);
         LightShader.SetUniform3f("directionalLight[" + std::to_string(i) + "].Direction", LightDirection.x, LightDirection.y, LightDirection.z);
-        LightShader.SetUnifom1f("directionalLight[" + std::to_string(i) + "].diffuseStrength", diffuseStrength);
+        LightShader.SetUniform1f("directionalLight[" + std::to_string(i) + "].Base.diffuseStrength", diffuseStrength);
     }
 
   
